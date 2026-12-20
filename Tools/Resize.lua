@@ -1100,7 +1100,7 @@ function GetFaceOffsetsFromCorner(Part, Point)
 
 		-- Calculate the offset from the corner in the direction of the face
 		local FaceOffset = (Vector3.FromNormalId(Face) * Part.Size) / 2;
-		local Offset = CFrame.new(Point) * CFrame.Angles(Part.CFrame:toEulerAnglesXYZ()) * FaceOffset;
+		local Offset = CFrame.new(Point) * CFrame.Angles(Part.CFrame:ToEulerAnglesXYZ()) * FaceOffset;
 		table.insert(Offsets, { Face = Face, Offset = Offset });
 
 	end;
