@@ -1292,22 +1292,24 @@ Actions = {
 			if AllowedTextureTypes[Change.TextureType] then
 
 				-- Get the right textures within the part
-				for _, Texture in pairs(Part:QueryDescendants(string.format("> %s[Face = %s]", Change.TextureType, Change.Face.Name))) do
-					
-					-- Perform the changes
-					if Change.Texture ~= nil then
-						Texture.Texture = Change.Texture;
-					end;
-					if Change.Transparency ~= nil then
-						Texture.Transparency = Change.Transparency;
-					end;
-					if Change.StudsPerTileU ~= nil then
-						Texture.StudsPerTileU = Change.StudsPerTileU;
-					end;
-					if Change.StudsPerTileV ~= nil then
-						Texture.StudsPerTileV = Change.StudsPerTileV;
-					end;
-					
+				for _, Texture in pairs(Part:QueryDescendants("> " .. Change.TextureType)) do
+					if Texture.Face == Change.Face then
+						
+						-- Perform the changes
+						if Change.Texture ~= nil then
+							Texture.Texture = Change.Texture;
+						end;
+						if Change.Transparency ~= nil then
+							Texture.Transparency = Change.Transparency;
+						end;
+						if Change.StudsPerTileU ~= nil then
+							Texture.StudsPerTileU = Change.StudsPerTileU;
+						end;
+						if Change.StudsPerTileV ~= nil then
+							Texture.StudsPerTileV = Change.StudsPerTileV;
+						end;
+
+					end
 				end;
 
 			end;

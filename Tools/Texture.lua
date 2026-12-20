@@ -218,7 +218,13 @@ function TextureTool:HideUI()
 end;
 
 function GetFaceInstancesAtFace(Part, TextureType, Face)
-	return Part:QueryDescendants(string.format("> %s[Face = %s]", TextureType, Face.Name))
+	local Instances = {}
+	for _, Instance in Part:QueryDescendants("> " .. TextureType) do
+		if Instance.Face == Face then
+			table.insert(Instances, Instance)
+		end
+	end
+	return Instances
 end
 
 function GetTextures(TextureType, Face)
