@@ -12,7 +12,6 @@ local RunService = game:GetService('RunService')
 local Libraries = Tool:WaitForChild 'Libraries'
 local Make = require(Libraries:WaitForChild 'Make')
 local ListenForManualWindowTrigger = require(Tool.Core:WaitForChild('ListenForManualWindowTrigger'))
-local JointUtils = require(Libraries:WaitForChild 'JointUtils')
 
 -- Import relevant references
 Selection = Core.Selection;
@@ -396,7 +395,7 @@ function AttachHandles(Part, Autofocus)
 
 		-- Make joints, restore original anchor and collision states
 		for Part, State in pairs(InitialPartStates) do
-		    JointUtils.RestoreJoints(State.Joints);
+		    Support.RestoreJoints(State.Joints);
 		    Part:MakeJoints();
 			Part.CanCollide = State.CanCollide;
 			Part.Anchored = State.Anchored;
@@ -700,7 +699,7 @@ function SetAxisAngle(Axis, Angle)
 
 	-- Restore the parts' original states
 	for Part, State in pairs(InitialPartStates) do
-		JointUtils.RestoreJoints(State.Joints);
+		Support.RestoreJoints(State.Joints);
 		Part:MakeJoints();
 		Part.CanCollide = State.CanCollide;
 		Part.Anchored = State.Anchored;
@@ -766,7 +765,7 @@ function NudgeSelectionByAxis(Axis, Direction)
 
 	-- Make joints, restore original anchor and collision states
 	for Part, State in pairs(InitialPartStates) do
-		JointUtils.RestoreJoints(State.Joints);
+		Support.RestoreJoints(State.Joints);
 		Part:MakeJoints();
 		Part.CanCollide = State.CanCollide;
 		Part.Anchored = State.Anchored;
@@ -964,7 +963,7 @@ function PrepareSelectionForRotating()
 			Part.AssemblyLinearVelocity = Vector3.zero;
 			Part.AssemblyAngularVelocity = Vector3.zero;
 		end
-		InitialPartStates[Part].Joints = JointUtils.PreserveJoints(Part);
+		InitialPartStates[Part].Joints = Support.PreserveJoints(Part);
 	end;
 
 	-- Record the initial position of each root PVInstance for movement

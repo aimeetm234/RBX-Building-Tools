@@ -520,7 +520,7 @@ Actions = {
 
 			-- Stabilize the parts and maintain the original anchor state
 			Part.Anchored = true;
-			Part:BreakJoints();
+			Support.BreakJoints(Part);
 			Part.AssemblyLinearVelocity = Vector3.zero;
 			Part.AssemblyAngularVelocity = Vector3.zero;
 			
@@ -593,7 +593,7 @@ Actions = {
 
 			-- Stabilize the parts and maintain the original anchor state
 			Part.Anchored = true;
-			Part:BreakJoints();
+			Support.BreakJoints(Part);
 			Part.AssemblyLinearVelocity = Vector3.zero;
 			Part.AssemblyAngularVelocity = Vector3.zero;
 
@@ -670,7 +670,7 @@ Actions = {
 		-- Stabilize parts
 		for Part, Change in PartChangeSet do
 			
-			Part:BreakJoints();
+			Support.BreakJoints(Part);
 			Part.AssemblyLinearVelocity = Vector3.zero;
 			Part.AssemblyAngularVelocity = Vector3.zero;
 

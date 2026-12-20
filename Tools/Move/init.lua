@@ -12,7 +12,6 @@ local RunService = game:GetService 'RunService'
 local Libraries = Tool:WaitForChild 'Libraries'
 local Signal = require(Libraries:WaitForChild 'Signal')
 local Maid = require(Libraries:WaitForChild 'Maid')
-local JointUtils = require(Libraries:WaitForChild 'JointUtils')
 
 -- Import relevant references
 local Selection = Core.Selection
@@ -336,7 +335,7 @@ function MoveTool:SetAxisPosition(Axis, Position)
 
 	-- Restore the parts' original states
 	for Part, State in pairs(InitialPartStates) do
-		JointUtils.RestoreJoints(State.Joints);
+		Support.RestoreJoints(State.Joints);
 		Part:MakeJoints();
 		Part.CanCollide = State.CanCollide;
 		Part.Anchored = State.Anchored;
@@ -383,7 +382,7 @@ function MoveTool:NudgeSelectionByFace(Face)
 
 	-- Restore the parts' original states
 	for Part, State in pairs(InitialPartStates) do
-		JointUtils.RestoreJoints(State.Joints);
+		Support.RestoreJoints(State.Joints);
 		Part:MakeJoints();
 		Part.CanCollide = State.CanCollide;
 		Part.Anchored = State.Anchored;
@@ -580,7 +579,7 @@ function MoveTool:PrepareSelectionForDragging()
 			Part.AssemblyLinearVelocity = Vector3.zero;
 			Part.AssemblyAngularVelocity = Vector3.zero;
 		end
-		InitialPartStates[Part].Joints = JointUtils.PreserveJoints(Part);
+		InitialPartStates[Part].Joints = Support.PreserveJoints(Part);
 	end;
 
 	-- Record the initial position of each root PVInstance for movement

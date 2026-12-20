@@ -8,8 +8,8 @@ local BoundingBox = require(Tool.Core.BoundingBox)
 
 -- Libraries
 local Libraries = Tool:WaitForChild 'Libraries'
+local Support = require(Libraries:WaitForChild 'SupportLibrary')
 local MoveUtil = require(script.Parent:WaitForChild 'Util')
-local JointUtils = require(Libraries:WaitForChild 'JointUtils')
 
 -- Create class
 local HandleDragging = {}
@@ -141,7 +141,7 @@ function HandleDragging:AttachHandles(Part, Autofocus)
 
 		-- Make joints, restore original anchor and collision states
 		for Part, State in pairs(self.InitialPartStates) do
-			JointUtils.RestoreJoints(State.Joints)
+			Support.RestoreJoints(State.Joints)
 			Part:MakeJoints()
 			Part.CanCollide = State.CanCollide
 			Part.Anchored = State.Anchored
