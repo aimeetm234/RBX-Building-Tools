@@ -85,7 +85,7 @@ function Security.IsAreaAuthorizedForPlayer(Area, Player)
 		if Permission.Type == 'Group' then
 
 			-- Check player's group membership
-			local PlayerInGroup = Player:IsInGroup(Permission.GroupId);
+			local PlayerInGroup = Player:IsInGroupAsync(Permission.GroupId);
 
 			-- If no specific rank is required, authorize
 			if PlayerInGroup and not Permission.Ranks then
@@ -94,7 +94,7 @@ function Security.IsAreaAuthorizedForPlayer(Area, Player)
 				-- If specific rank is required, check player rank
 			elseif PlayerInGroup and Permission.Ranks then
 				local Symbol, RankNumber = tostring(Permission.Ranks):match('([<>]?=?)([0-9]+)');
-				local PlayerRank = Player:GetRankInGroup(Permission.GroupId);
+				local PlayerRank = Player:GetRankInGroupAsync(Permission.GroupId);
 				RankNumber = tonumber(RankNumber);
 
 				-- Check the player rank
@@ -131,7 +131,7 @@ function Security.IsAreaAuthorizedForPlayer(Area, Player)
 
 			-- Check friend permissions
 		elseif Permission.Type == 'Friends' then
-			if Player:IsFriendsWith(Permission.PlayerId) then
+			if Player:IsFriendsWithAsync(Permission.PlayerId) then
 				return true;
 			end;
 
