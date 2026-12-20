@@ -160,22 +160,6 @@ function TargetingModule:UpdateTarget(Scope, Force)
 	return NewTarget, NewScopeTarget
 end
 
-local function GetVisibleChildren(Item, Table)
-	local tbl = Table or {}
-
-	-- Search for visible items recursively
-	for _, Item in pairs(Item:GetChildren()) do
-		if IsVisible(Item) then
-			tbl[#tbl + 1] = Item
-		else
-			GetVisibleChildren(Item, tbl)
-		end
-	end
-
-	-- Return visible items
-	return tbl
-end
-
 -- Create target box pool
 local TargetBoxPool = InstancePool.new(60, function ()
 	return Make 'SelectionBox' {
@@ -206,7 +190,7 @@ function TargetingModule.HighlightTarget(Target)
 	-- Get targetable items
 	local Items = Support.FlipTable { Target }
 	if not IsVisible(Target) then
-		Items = Support.FlipTable(GetVisibleChildren(Target))
+		Items = Support.FlipTable(Target:QueryDescendants("Model, BasePart"))
 	end
 
 	-- Focus target boxes on target

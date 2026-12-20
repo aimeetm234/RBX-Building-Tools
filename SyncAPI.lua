@@ -633,11 +633,9 @@ Actions = {
 				table.insert(Parts, Root)
 				PartChangeSet[Root] = {}
 			end
-			for _, Descendant in Root:GetDescendants() do
-				if Descendant:IsA("BasePart") then
-					table.insert(Parts, Descendant)
-					PartChangeSet[Descendant] = {}
-				end
+			for _, Descendant in Root:QueryDescendants("BasePart") do
+				table.insert(Parts, Descendant)
+				PartChangeSet[Descendant] = {}
 			end
 		end;
 
@@ -1294,24 +1292,22 @@ Actions = {
 			if AllowedTextureTypes[Change.TextureType] then
 
 				-- Get the right textures within the part
-				for _, Texture in pairs(Part:GetChildren()) do
-					if Texture.ClassName == Change.TextureType and Texture.Face == Change.Face then
-
-						-- Perform the changes
-						if Change.Texture ~= nil then
-							Texture.Texture = Change.Texture;
-						end;
-						if Change.Transparency ~= nil then
-							Texture.Transparency = Change.Transparency;
-						end;
-						if Change.StudsPerTileU ~= nil then
-							Texture.StudsPerTileU = Change.StudsPerTileU;
-						end;
-						if Change.StudsPerTileV ~= nil then
-							Texture.StudsPerTileV = Change.StudsPerTileV;
-						end;
-
+				for _, Texture in pairs(Part:QueryDescendants(string.format("> %s[Face = %s]", Change.TextureType, Change.Face.Name))) do
+					
+					-- Perform the changes
+					if Change.Texture ~= nil then
+						Texture.Texture = Change.Texture;
 					end;
+					if Change.Transparency ~= nil then
+						Texture.Transparency = Change.Transparency;
+					end;
+					if Change.StudsPerTileU ~= nil then
+						Texture.StudsPerTileU = Change.StudsPerTileU;
+					end;
+					if Change.StudsPerTileV ~= nil then
+						Texture.StudsPerTileV = Change.StudsPerTileV;
+					end;
+					
 				end;
 
 			end;
@@ -1861,10 +1857,8 @@ function GetPartsFromSelection(Selection)
 
 		-- Get parts within other items
 		else
-			for _, Descendant in pairs(Item:GetDescendants()) do
-				if Descendant:IsA 'BasePart' then
-					Parts[#Parts + 1] = Descendant
-				end
+			for _, Descendant in pairs(Item:QueryDescendants("BasePart")) do
+				Parts[#Parts + 1] = Descendant
 			end
 		end
 	end

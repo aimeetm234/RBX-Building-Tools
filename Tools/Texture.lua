@@ -217,6 +217,10 @@ function TextureTool:HideUI()
 
 end;
 
+function GetFaceInstancesAtFace(Part, TextureType, Face)
+	return Part:QueryDescendants(string.format("> %s[Face = %s]", TextureType, Face.Name))
+end
+
 function GetTextures(TextureType, Face)
 	-- Returns all the textures in the selection
 
@@ -224,13 +228,8 @@ function GetTextures(TextureType, Face)
 
 	-- Get any textures from any selected parts
 	for _, Part in pairs(Selection.Parts) do
-		for _, Child in pairs(Part:GetChildren()) do
-
-			-- If this child is texture we're looking for, collect it
-			if Child.ClassName == TextureType and Child.Face == Face then
-				table.insert(Textures, Child);
-			end;
-
+		for _, Child in pairs(GetFaceInstancesAtFace(Part, TextureType, Face)) do
+			table.insert(Textures, Child);
 		end;
 	end;
 
@@ -511,7 +510,7 @@ function AddTextures(TextureType, Face)
 
 		-- Make sure this part doesn't already have a texture of the same type
 		local HasTextures;
-		for _, Child in pairs(Part:GetChildren()) do
+		for _, Child in pairs(GetFaceInstancesAtFace(Part, TextureType, Face)) do
 			if Child.ClassName == TextureType and Child.Face == Face then
 				HasTextures = true;
 			end;

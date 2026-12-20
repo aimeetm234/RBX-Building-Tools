@@ -66,14 +66,8 @@ function ItemRow:GetParts()
         return { Object }
 
     -- Return descendant parts for other items
-    else
-        local Parts = {}
-        for _, Part in pairs(Object:GetDescendants()) do
-            if Part:IsA 'BasePart' then
-                Parts[#Parts + 1] = Part
-            end
-        end
-        return Parts
+	else
+		return Object:QueryDescendants("BasePart")
     end
 end
 

@@ -96,7 +96,6 @@ end;
 
 -- References to reduce indexing time
 local GetConnectedParts = Instance.new('Part').GetConnectedParts;
-local GetChildren = script.GetChildren;
 
 function GetPartWelds(Part)
 	-- Returns any BT-created welds involving `Part`
@@ -126,11 +125,10 @@ function SearchWelds(Haystack, Part)
 	local Welds = {};
 
 	-- Search the haystack for welds involving `Part`
-	for _, Item in pairs(GetChildren(Haystack)) do
+	for _, Item in pairs(Haystack:QueryDescendants("> Weld#BTWeld")) do
 
 		-- Check if this item is a BT-created weld involving the part
-		if Item.Name == 'BTWeld' and Item.ClassName == 'Weld' and
-		   (Item.Part0 == Part or Item.Part1 == Part) then
+		if Item.Part0 == Part or Item.Part1 == Part then
 
 			-- Store weld if valid
 			Welds[Item] = true;

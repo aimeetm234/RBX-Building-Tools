@@ -55,7 +55,7 @@ local function CollectPartsAndModels(Item, PartTable, ModelTable)
 		end
 
 		-- Collect parts & models within item
-		local Descendants = Item:GetDescendants()
+		local Descendants = Item:QueryDescendants("Model, BasePart")
 		for _, Descendant in ipairs(Descendants) do
 			if Descendant:IsA('BasePart') then
 				table.insert(PartTable, Descendant)
@@ -80,14 +80,12 @@ local function CollectTransformablesRecursive(PotentialRoot: Instance, Seen: {PV
 
 		-- At this point, we know we haven't seen the descendants, go and mark 
 		-- all the descendants as seen.
-		for _, Descendant in PotentialRoot:GetDescendants() do
-			if Descendant:IsA("PVInstance") then
-				Seen[Descendant] = true
-			end
+		for _, Descendant in PotentialRoot:QueryDescendants("PVInstance") do
+			Seen[Descendant] = true
 		end
 	else
 		-- Traverse down hierarchy looking for roots
-		for _, Child in PotentialRoot:GetChildren() do
+		for _, Child in PotentialRoot:QueryDescendants("> PVInstance") do
 			CollectTransformablesRecursive(Child, Seen, Roots)
 		end
 	end
@@ -430,22 +428,6 @@ function GetCore()
 	return require(script.Parent);
 end;
 
-local function GetVisibleChildren(Item, Table)
-	local tbl = Table or {}
-
-	-- Search for visible items recursively
-	for _, Item in pairs(Item:GetChildren()) do
-		if IsVisible(Item) then
-			tbl[#tbl + 1] = Item
-		else
-			GetVisibleChildren(Item, tbl)
-		end
-	end
-
-	-- Return visible items
-	return tbl
-end
-
 -- Create target box pool
 local SelectionBoxPool = InstancePool.new(60, function ()
 	return Make 'SelectionBox' {
@@ -479,7 +461,7 @@ function CreateSelectionBoxes(Item)
 	-- Get targetable items
 	local Items = Support.FlipTable { Item }
 	if not IsVisible(Item) then
-		Items = Support.FlipTable(GetVisibleChildren(Item))
+		Items = Support.FlipTable(Item:QueryDescendants("Model, BasePart"))
 	end
 
 	-- Create selection box for each targetable item

@@ -861,10 +861,8 @@ function GetPartsFromSelection(selection)
 
 		-- Get parts within other items
 		else
-			for _, Descendant in pairs(Item:GetDescendants()) do
-				if Descendant:IsA 'BasePart' then
-					Parts[#Parts + 1] = Descendant
-				end
+			for _, Descendant in pairs(Item:QueryDescendants("BasePart")) do
+				Parts[#Parts + 1] = Descendant
 			end
 		end
 	end
@@ -1012,17 +1010,12 @@ end;
 function ToggleSwitch(CurrentButtonName, SwitchContainer)
 	-- Toggles between the buttons in a switch
 
-	-- Reset all buttons
-	for _, Button in pairs(SwitchContainer:GetChildren()) do
+	-- Reset all buttons, make sure to not mistake the option label for a button
+	for _, Button in pairs(SwitchContainer:QueryDescendants("> :not(#Label)")) do
 
-		-- Make sure to not mistake the option label for a button
-		if Button.Name ~= 'Label' then
-
-			-- Set appearance to disabled
-			Button.SelectedIndicator.BackgroundTransparency = 1;
-			Button.Background.Image = Assets.LightSlantedRectangle;
-
-		end;
+		-- Set appearance to disabled
+		Button.SelectedIndicator.BackgroundTransparency = 1;
+		Button.Background.Image = Assets.LightSlantedRectangle;
 
 	end;
 

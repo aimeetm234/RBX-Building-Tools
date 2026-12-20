@@ -83,18 +83,16 @@ function ShowUI()
 
 	-- Enable the palette
 	for _, Column in pairs(PaintTool.UI.Palette:GetChildren()) do
-		for _, Button in pairs(Column:GetChildren()) do
-			if Button.ClassName == 'TextButton' then
+		for _, Button in pairs(Column:QueryDescendants("> TextButton")) do
 
-				-- Recolor the selection when the button is clicked
-				Button.MouseButton1Click:Connect(function ()
-					SetColor(BrickColor.new(Button.Name).Color);
-				end);
+			-- Recolor the selection when the button is clicked
+			Button.MouseButton1Click:Connect(function ()
+				SetColor(BrickColor.new(Button.Name).Color);
+			end);
 
-				-- Register the button
-				PaletteButtons[Button.Name] = Button;
+			-- Register the button
+			PaletteButtons[Button.Name] = Button;
 
-			end;
 		end;
 	end;
 
