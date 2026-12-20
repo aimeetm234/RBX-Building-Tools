@@ -4,17 +4,17 @@ A set of powerful, easy building tools for ROBLOX. Get a built version [of the t
 
 ## What's included?
 BT includes the following tools:
-  -  A $\color{#ffb000}{\textbf{move}}$ tool, which lets you move parts normally, each part relative to itself, or relative to the last part selected. You can also change the increment.
-  -  A $\color{#04afec}{\textbf{resize}}$ tool, which lets you resize parts in either a single direction, or in both directions. You can also change the size increment.
-  -  A $\color{#4b974b}{\textbf{rotate}}$ tool, which lets you rotate parts around the center of the selection, each part around itself, or around the last part selected. You can also change the increment by which to rotate the part, and rotate around a part's edges.
-  -  A $\color{#ff0000}{\textbf{paint}}$ tool, which lets you change the color of parts.
-  -  A $\color{#6b327c}{\textbf{surface}}$ tool, which lets you change the surface types of parts.
-  -  A $\color{#6b327c}{\textbf{material}}$ tool, which lets you change the transparency, reflectance, and material of parts.
+  -  A $\color{#ffb000}{\textsf{\textbf{move}}}$ tool, which lets you move parts normally, each part relative to itself, or relative to the last part selected. You can also change the increment.
+  -  A $\color{#04afec}{\textsf{\textbf{resize}}}$ tool, which lets you resize parts in either a single direction, or in both directions. You can also change the size increment.
+  -  A $\color{#4b974b}{\textsf{\textbf{rotate}}}$ tool, which lets you rotate parts around the center of the selection, each part around itself, or around the last part selected. You can also change the increment by which to rotate the part, and rotate around a part's edges.
+  -  A $\color{#ff0000}{\textsf{\textbf{paint}}}$ tool, which lets you change the color of parts.
+  -  A $\color{#6b327c}{\textsf{\textbf{surface}}}$ tool, which lets you change the surface types of parts.
+  -  A $\color{#6b327c}{\textsf{\textbf{material}}}$ tool, which lets you change the transparency, reflectance, and material of parts.
   -  An __anchor__ tool, which lets you make parts anchored (or not).
   -  A __collision__ tool, which lets you enable (or disable) collision on parts.
   -  A __new part__ tool, which lets you create new parts of different shapes and types.
-  -  A $\color{#6b327c}{\textbf{mesh}}$ tool, which lets you add meshes to parts.
-  -  A $\color{#6b327c}{\textbf{texture}}$ tool, which lets you add decals and textures to parts.
+  -  A $\color{#6b327c}{\textsf{\textbf{mesh}}}$ tool, which lets you add meshes to parts.
+  -  A $\color{#6b327c}{\textsf{\textbf{texture}}}$ tool, which lets you add decals and textures to parts.
   -  A __weld__ tool, which lets you create an artificial weld between parts.
   -  A __lighting__ tool, which lets you add spotlights and point lights to parts.
   -  A __decorate__ tool, which lets you add smoke, fire, and sparkles to parts.
