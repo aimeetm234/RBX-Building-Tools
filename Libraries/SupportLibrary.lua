@@ -9,12 +9,31 @@ type DisabledJointSnapshot = {
 
 function SupportLibrary.FindTableOccurrence(Haystack, Needle)
 	-- Returns one occurrence of `Needle` in `Haystack`
-	return table.find(Haystack, Needle)
+
+	-- Search for the first instance of `Needle` found and return it
+	for Index, Value in pairs(Haystack) do
+		if Value == Needle then
+			return Index;
+		end;
+	end;
+
+	-- If no occurrences exist, return `nil`
+	return nil;
+
 end;
 
 function SupportLibrary.IsInTable(Haystack, Needle)
 	-- Returns whether the given `Needle` can be found within table `Haystack`
-	return table.find(Haystack, Needle) ~= nil
+
+	-- Go through every value in `Haystack` and return whether `Needle` is found
+	for _, Value in pairs(Haystack) do
+		if Value == Needle then
+			return true;
+		end;
+	end;
+
+	-- If no instances were found, return false
+	return false;
 end;
 
 function SupportLibrary.Round(Number, Places)
