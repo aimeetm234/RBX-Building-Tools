@@ -252,21 +252,21 @@ function FreeDragging:DragToMouse(BasePart, BasePartOffset, InitialPartStates, I
 	----------------------------------------------
 
 	-- Don't consider other selected parts possible targets
-	local TargetParams = RaycastParams.new()
-	TargetParams.ExcludeInstances = Support.CloneTable(Selection.Items)
+	local IgnoreList = Support.CloneTable(Selection.Items)
 	if Core.Player then
-		TargetParams.ExcludeInstances = {unpack(TargetParams.ExcludeInstances), Core.Player.Character}
+		table.insert(IgnoreList, Core.Player.Character)
 	end
+	
+	local TargetParams = RaycastParams.new()
+	TargetParams.ExcludeInstances = IgnoreList
 
 	-- Perform the mouse target search
 	local TargetOrigin, TargetDirection = Core.Mouse.UnitRay.Origin, Core.Mouse.UnitRay.Direction * 5000
 	local TargetCast = Workspace:Raycast(TargetOrigin, TargetDirection, TargetParams)
-	local Target = TargetCast and TargetCast.Instance or nil
-	local TargetPoint = TargetCast and TargetCast.Position or (TargetOrigin + TargetDirection)
-	local TargetNormal = TargetCast and TargetCast.Normal or TargetPoint.Unit
-	self.Target = Target
-	self.TargetPoint = TargetPoint
-	self.TargetNormal = TargetNormal
+
+	self.Target = TargetCast and TargetCast.Instance or nil
+	self.TargetPoint = TargetCast and TargetCast.Position or (TargetOrigin + TargetDirection)
+	self.TargetNormal = TargetCast and TargetCast.Normal or Vector3.zero
 
 	-- Reset any surface alignment and calculated crossthrough if target surface changes
 	if self.LastTargetNormal ~= self.TargetNormal then
@@ -356,7 +356,7 @@ function FreeDragging:AlignSelectionToTarget()
 	end
 
 	-- Get target surface normal as arbitrarily oriented CFrame
-	local TargetNormalCF = CFrame.new(Vector3.new(), self.TargetNormal)
+	local TargetNormalCF = CFrame.new(Vector3.zero, self.TargetNormal)
 
 	-- Use detected surface normal directly if not targeting a part
 	if not self.Target then
