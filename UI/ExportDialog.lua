@@ -19,7 +19,7 @@ local function ExportDialog(props)
                 CornerRadius = UDim.new(0, 4);
             });
             CloseButton = new('TextButton', {
-                AnchorPoint = Vector2.new(0, 1);
+                AnchorPoint = Vector2.yAxis;
                 BackgroundColor3 = Color3.new(0, 0, 0);
                 BackgroundTransparency = 0.5;
                 Modal = true;

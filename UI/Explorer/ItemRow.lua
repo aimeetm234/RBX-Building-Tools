@@ -211,7 +211,7 @@ function ItemRow:render()
     local state = self.state
 
     -- Determine icon for class
-    local IconPosition = ItemRow.ClassIcons[props.Class] or Vector2.new(1, 1)
+    local IconPosition = ItemRow.ClassIcons[props.Class] or Vector2.one
 
     -- Item information
     local Metadata = new(Frame, {
@@ -229,7 +229,7 @@ function ItemRow:render()
         Icon = new(ImageLabel, {
             AspectRatio = 1,
             Image = 'rbxassetid://2245672825',
-            ImageRectOffset = (IconPosition - Vector2.new(1, 1)) * Vector2.new(16, 16),
+            ImageRectOffset = (IconPosition - Vector2.one) * Vector2.new(16, 16),
             ImageRectSize = Vector2.new(16, 16),
             Size = UDim2.new(1, 0, 12/18, 0),
             LayoutOrder = 1

@@ -399,8 +399,8 @@ function FreeDragging:GetAlignedTargetPoint(Target, TargetPoint, TargetNormal, I
 	-- Returns the target point aligned to the nearest increment multiple
 
 	-- By default, use the center of the universe for alignment on all axes
-	local ReferencePoint = CFrame.new()
-	local PlaneAxes = Vector3.new(1, 1, 1)
+	local ReferencePoint = CFrame.identity
+	local PlaneAxes = Vector3.one
 
 	-----------------------------------------------------------------------------
 	-- Detect appropriate reference points and plane axes for recognized surfaces

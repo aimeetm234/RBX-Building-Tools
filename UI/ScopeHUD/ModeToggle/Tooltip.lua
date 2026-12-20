@@ -16,8 +16,8 @@ local DIRECT_LABEL_SIZE = TextService:GetTextSize('Parts only', 25/2, Enum.Font.
 local function Tooltip(props)
     return new('ImageLabel', {
         AnchorPoint = props.IsToolModeEnabled and
-            Vector2.new(0, 1) or
-            Vector2.new(0, 0);
+            Vector2.yAxis or
+            Vector2.zero;
         Position = props.IsToolModeEnabled and
             UDim2.new(0, 0, 0, -12/2) or
             UDim2.new(0, 0, 1, 12/2);
@@ -69,7 +69,7 @@ local function Tooltip(props)
                 5/2 + TITLE_SIZE.Y + 2
             );
             Size = UDim2.new(0, 28/2, 0, 28/2);
-            ImageRectOffset = Vector2.new(0, 0);
+            ImageRectOffset = Vector2.zero;
             ImageRectSize = Vector2.new(14, 14);
         });
         ScopedLabel = new('TextLabel', {

@@ -567,7 +567,7 @@ function Explorer:render()
         Active = true,
         Layout = 'List',
         LayoutDirection = 'Vertical',
-        AnchorPoint = Vector2.new(1, 0),
+        AnchorPoint = Vector2.xAxis,
         Position = UDim2.new(1, -100, 0.6, -380/2),
         Width = UDim.new(0, 145),
         Height = 'WRAP_CONTENT',
@@ -589,7 +589,7 @@ function Explorer:render()
         {
             CloseButton = new(ImageButton, {
                 Image = 'rbxassetid://2244452978',
-                ImageRectOffset = Vector2.new(0, 0),
+                ImageRectOffset = Vector2.zero,
                 ImageRectSize = Vector2.new(14, 14) * 2,
                 AspectRatio = 1,
                 AnchorPoint = Vector2.new(1, 0.5),

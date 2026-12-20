@@ -63,11 +63,10 @@ Region functions:
 ]]
 
 local setmetatable	=setmetatable
-local cf            =CFrame.new
 local ov            =OverlapParams.new
 local r3			=Region3.new
 local v3			=Vector3.new
-local nc            =cf()
+local nc            =CFrame.identity
 local GetComponents	=nc.GetComponents
 local VecDiv        =nc.PointToObjectSpace --Right Division, yo.
 local workspace     =workspace

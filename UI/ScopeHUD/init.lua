@@ -146,8 +146,8 @@ function ScopeHUD:render()
             UDim2.new(0, 10/2, 1, -8/2) or
             UDim2.new(0, 10/2, 0, 8/2);
         AnchorPoint = self.state.IsToolModeEnabled and
-            Vector2.new(0, 1) or
-            Vector2.new(0, 0);
+            Vector2.yAxis or
+            Vector2.zero;
         Size = self.ContainerSize;
         BackgroundTransparency = 1;
         [Roact.Event.InputBegan] = self.OnInputBegin;

@@ -326,7 +326,7 @@ function ColorPicker:render()
                     BackgroundTransparency = 1;
                     Size = UDim2.new(0, 23, 0, 23);
                     Position = UDim2.new(1, 0, 1, 0);
-                    AnchorPoint = Vector2.new(1, 1);
+                    AnchorPoint = Vector2.one;
                     Image = 'rbxassetid://2132729935';
                     ScaleType = Enum.ScaleType.Slice;
                     SliceCenter = Rect.new(8, 8, 34, 34);
@@ -348,7 +348,7 @@ function ColorPicker:render()
                     BackgroundTransparency = 1;
                     Size = UDim2.new(0, 25, 0, 23);
                     Position = UDim2.new(1, -30, 1, 0);
-                    AnchorPoint = Vector2.new(1, 1);
+                    AnchorPoint = Vector2.one;
                     Image = 'rbxassetid://2218340938';
                     ScaleType = Enum.ScaleType.Slice;
                     SliceCenter = Rect.new(8, 8, 34, 34);

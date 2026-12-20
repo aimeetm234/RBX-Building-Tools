@@ -101,7 +101,7 @@ end
 
 function ScopeHierarchyItemButton:render()
     local ClassName = self.props.Instance.ClassName
-    local IconPosition = ClassIconPositions[ClassName] or Vector2.new(1, 1)
+    local IconPosition = ClassIconPositions[ClassName] or Vector2.one
     local ShouldDisplayArrow = (self.props.LayoutOrder ~= 2) or nil
 
     return new('ImageButton', {
@@ -149,7 +149,7 @@ function ScopeHierarchyItemButton:render()
             InstanceIcon = new('ImageLabel', {
                 BackgroundTransparency = 1;
                 Image = 'rbxassetid://2245672825';
-                ImageRectOffset = (IconPosition - Vector2.new(1, 1)) * Vector2.new(16, 16);
+                ImageRectOffset = (IconPosition - Vector2.one) * Vector2.new(16, 16);
                 ImageRectSize = Vector2.new(16, 16);
                 ImageTransparency = self.props.IsTarget and 0.5 or 0;
                 AnchorPoint = Vector2.new(0, 0.5);

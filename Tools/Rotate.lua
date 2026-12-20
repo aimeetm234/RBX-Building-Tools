@@ -961,8 +961,8 @@ function PrepareSelectionForRotating()
 		if RunService:IsRunning() then
 			Part.Anchored = true;
 			Part.CanCollide = false;
-			Part.AssemblyLinearVelocity = Vector3.new();
-			Part.AssemblyAngularVelocity = Vector3.new();
+			Part.AssemblyLinearVelocity = Vector3.zero;
+			Part.AssemblyAngularVelocity = Vector3.zero;
 		end
 		InitialPartStates[Part].Joints = JointUtils.PreserveJoints(Part);
 	end;

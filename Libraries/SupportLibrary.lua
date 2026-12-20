@@ -144,7 +144,8 @@ end;
 -- Make references to functions called a lot for efficiency
 local Insert = table.insert;
 local NewCFrame = CFrame.new;
-local ToWorldSpace = NewCFrame().ToWorldSpace;
+local IdentityCFrame = CFrame.identity;
+local ToWorldSpace = IdentityCFrame.ToWorldSpace;
 
 function SupportLibrary.GetPartCorners(Part)
 	-- Returns a table of the given part's corners' CFrames

@@ -521,8 +521,8 @@ Actions = {
 			-- Stabilize the parts and maintain the original anchor state
 			Part.Anchored = true;
 			Part:BreakJoints();
-			Part.AssemblyLinearVelocity = Vector3.new();
-			Part.AssemblyAngularVelocity = Vector3.new();
+			Part.AssemblyLinearVelocity = Vector3.zero;
+			Part.AssemblyAngularVelocity = Vector3.zero;
 			
 			-- Set the part's size and CFrame
 			Part.Size = Change.Size;
@@ -594,8 +594,8 @@ Actions = {
 			-- Stabilize the parts and maintain the original anchor state
 			Part.Anchored = true;
 			Part:BreakJoints();
-			Part.AssemblyLinearVelocity = Vector3.new();
-			Part.AssemblyAngularVelocity = Vector3.new();
+			Part.AssemblyLinearVelocity = Vector3.zero;
+			Part.AssemblyAngularVelocity = Vector3.zero;
 
 			-- Set the part's CFrame
 			Part.CFrame = Change.CFrame;
@@ -671,8 +671,8 @@ Actions = {
 		for Part, Change in PartChangeSet do
 			
 			Part:BreakJoints();
-			Part.AssemblyLinearVelocity = Vector3.new();
-			Part.AssemblyAngularVelocity = Vector3.new();
+			Part.AssemblyLinearVelocity = Vector3.zero;
+			Part.AssemblyAngularVelocity = Vector3.zero;
 
 		end;
 		for Root, Pivot in RootChangeSet do

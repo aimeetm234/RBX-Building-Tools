@@ -25,7 +25,7 @@ function ItemList:init(props)
     self:setState {
         Min = 0,
         Max = props.MaxHeight,
-        CanvasPosition = Vector2.new()
+        CanvasPosition = Vector2.zero
     }
 
     -- Create callback for updating canvas boundaries
@@ -55,7 +55,7 @@ function ItemList:didUpdate(previousProps, previousState)
     -- Reset canvas position whenever scope updates (unless a scrolling target is set)
     if (previousProps.Scope ~= self.props.Scope) and (not IsScrollTargetSet) then
         self:setState({
-            CanvasPosition = Vector2.new(0, 0);
+            CanvasPosition = Vector2.zero;
             Min = 0;
             Max = self.props.MaxHeight;
         })

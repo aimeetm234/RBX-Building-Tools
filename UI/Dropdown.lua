@@ -11,7 +11,7 @@ local new = Roact.createElement
 local Dropdown = Roact.PureComponent:extend(script.Name)
 
 function Dropdown:init()
-    self.Size, self.SetSize = Roact.createBinding(Vector2.new())
+    self.Size, self.SetSize = Roact.createBinding(Vector2.zero)
     self:setState({
         AreOptionsVisible = false;
     })

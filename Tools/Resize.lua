@@ -253,22 +253,22 @@ end;
 
 -- Directions of resizing for each handle's dragged face
 local AxisSizeMultipliers = {
-	[Enum.NormalId.Top] = Vector3.new(0, 1, 0);
-	[Enum.NormalId.Bottom] = Vector3.new(0, 1, 0);
-	[Enum.NormalId.Front] = Vector3.new(0, 0, 1);
-	[Enum.NormalId.Back] = Vector3.new(0, 0, 1);
-	[Enum.NormalId.Left] = Vector3.new(1, 0, 0);
-	[Enum.NormalId.Right] = Vector3.new(1, 0, 0);
+	[Enum.NormalId.Top] = Vector3.yAxis;
+	[Enum.NormalId.Bottom] = Vector3.yAxis;
+	[Enum.NormalId.Front] = Vector3.zAxis;
+	[Enum.NormalId.Back] = Vector3.zAxis;
+	[Enum.NormalId.Left] = Vector3.xAxis;
+	[Enum.NormalId.Right] = Vector3.xAxis;
 };
 
 -- Directions of positioning adjustment for each handle's dragged face
 local AxisPositioningMultipliers = {
-	[Enum.NormalId.Top] = Vector3.new(0, 1, 0);
+	[Enum.NormalId.Top] = Vector3.yAxis;
 	[Enum.NormalId.Bottom] = Vector3.new(0, -1, 0);
 	[Enum.NormalId.Front] = Vector3.new(0, 0, -1);
-	[Enum.NormalId.Back] = Vector3.new(0, 0, 1);
+	[Enum.NormalId.Back] = Vector3.zAxis;
 	[Enum.NormalId.Left] = Vector3.new(-1, 0, 0);
-	[Enum.NormalId.Right] = Vector3.new(1, 0, 0);
+	[Enum.NormalId.Right] = Vector3.xAxis;
 };
 
 -- Axis names corresponding to each face
@@ -782,8 +782,8 @@ function PreparePartsForResizing()
 		Part.Anchored = true;
 		Part.CanCollide = false;
 		initialState[Part].Joints = JointUtils.PreserveJoints(Part);
-		Part.AssemblyLinearVelocity = Vector3.new();
-		Part.AssemblyAngularVelocity = Vector3.new();
+		Part.AssemblyLinearVelocity = Vector3.zero;
+		Part.AssemblyAngularVelocity = Vector3.zero;
 	end;
 
 	return initialState;

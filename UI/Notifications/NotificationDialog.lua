@@ -31,7 +31,7 @@ function NotificationDialog:render()
             BackgroundColor3 = Color3.new(0, 0, 0);
             BackgroundTransparency = 0.8;
             BorderSizePixel = 0;
-            AnchorPoint = Vector2.new(0, 1);
+            AnchorPoint = Vector2.yAxis;
             Position = UDim2.new(0, 0, 1, 0);
             Size = UDim2.new(self.state.ShouldDisplayDetails and 1 or 0.5, 0, 0, 22);
             Text = 'GOT IT';
@@ -46,7 +46,7 @@ function NotificationDialog:render()
             BackgroundColor3 = Color3.new(0, 0, 0);
             BackgroundTransparency = 0.8;
             BorderSizePixel = 0;
-            AnchorPoint = Vector2.new(0, 1);
+            AnchorPoint = Vector2.yAxis;
             Position = UDim2.new(0.5, 0, 1, 0);
             Size = UDim2.new(0.5, 0, 0, 22);
             Text = 'WHAT CAN I DO?';
